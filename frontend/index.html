@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense Tracker</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-50 min-h-screen">
+
+  <div class="max-w-5xl mx-auto p-6">
+    <div class="bg-white shadow-xl rounded-2xl p-6 border border-gray-200">
+      <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-4">
+        <h1 class="text-3xl font-bold text-gray-800">Expense Tracker</h1>
+        <div class="text-right">
+          <p class="text-sm text-gray-500">Manage your budget easily</p>
+          <p class="text-xl font-semibold text-gray-800">
+  Total Spending: <span class="text-indigo-600">₹</span><span id="total">0</span>
+</p>
+
+<p class="text-sm text-gray-500 mt-2">
+  Monthly Total: <span class="text-indigo-600">₹</span><span id="monthlyTotal">0</span>
+</p>
+
+<p class="text-sm text-gray-500">
+  Yearly Total: <span class="text-indigo-600">₹</span><span id="yearlyTotal">0</span>
+</p>
+
+        </div>
+      </div>
+
+      <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Form -->
+        <div class="p-5 bg-gradient-to-br from-white to-gray-50 rounded-xl border border-gray-200 shadow-sm">
+          <h2 class="font-semibold text-gray-700 mb-3">Add Expense</h2>
+          <input id="title" class="input" placeholder="Title (e.g., Grocery)" />
+          <input id="amount" type="number" class="input" placeholder="Amount (₹)" />
+          <input id="category" class="input" placeholder="Category (Food, Rent, etc.)" />
+          <input id="date" type="date" class="input" />
+
+          <button id="addBtn" class="btn-primary">Add Expense</button>
+        </div>
+
+        <!-- Chart -->
+        <div class="p-5 bg-gradient-to-br from-white to-gray-50 rounded-xl border border-gray-200 shadow-sm">
+          <h2 class="font-semibold text-gray-700 mb-3">Spending Chart</h2>
+          <canvas id="chart"></canvas>
+        </div>
+      </div>
+
+      <!-- Expenses List -->
+      <div class="mt-6">
+        <h2 class="font-semibold text-gray-700 mb-3">Expenses</h2>
+        <div id="expenseList" class="space-y-3"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
